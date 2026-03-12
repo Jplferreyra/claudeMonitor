@@ -1,0 +1,16 @@
+{
+  "name": "claudemonitor",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "npm run dev --workspace=packages/daemon & npm run dev --workspace=packages/ui",
+    "build": "npm run build --workspace=packages/types && npm run build --workspace=packages/daemon && npm run build --workspace=packages/ui",
+    "start": "npm run start --workspace=packages/daemon",
+    "install-hooks": "tsx scripts/install-hooks.ts",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "tsx": "^4.7.0"
+  }
+}
