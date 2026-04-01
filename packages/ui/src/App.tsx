@@ -1,10 +1,11 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { Sidebar } from './components/Sidebar.js';
 import { PanelGrid } from './components/PanelGrid.js';
 import { AlertOverlay } from './components/AlertOverlay.js';
 import { ReconnectBanner } from './components/ReconnectBanner.js';
 import { useWebSocket } from './hooks/useWebSocket.js';
 import { useSessionStore } from './store/sessions.js';
+import { playAlertSound, initAudioContext } from './audio/alertSound.js';
 
 export default function App() {
   useWebSocket();
@@ -18,6 +19,20 @@ export default function App() {
   const setAlertConfig = useSessionStore(s => s.setAlertConfig);
   const setStackPanels = useSessionStore(s => s.setStackPanels);
   const dismissAlert = useSessionStore(s => s.dismissAlert);
+
+  useEffect(() => {
+    const handler = () => { initAudioContext(); document.removeEventListener('click', handler); };
+    document.addEventListener('click', handler);
+    return () => document.removeEventListener('click', handler);
+  }, []);
+
+  const prevAlertRef = useRef(pendingAlert);
+  useEffect(() => {
+    if (pendingAlert && pendingAlert !== prevAlertRef.current && alertConfig.sound) {
+      playAlertSound();
+    }
+    prevAlertRef.current = pendingAlert;
+  }, [pendingAlert, alertConfig.sound]);
 
   const handleSessionClick = useCallback((sessionId: string) => {
     // Add a panel for this session if not already open
@@ -55,7 +70,6 @@ export default function App() {
         <AlertOverlay
           sessionId={pendingAlert.sessionId}
           message={pendingAlert.message}
-          soundEnabled={alertConfig.sound}
           onDismiss={dismissAlert}
           onFocus={handleFocusSession}
         />

@@ -1,20 +1,13 @@
-import React, { useEffect } from 'react';
-import { playAlertSound } from '../audio/alertSound.js';
+import React from 'react';
 
 interface Props {
   sessionId: string;
   message: string;
-  soundEnabled: boolean;
   onDismiss: () => void;
   onFocus: (sessionId: string) => void;
 }
 
-export function AlertOverlay({ sessionId, message, soundEnabled, onDismiss, onFocus }: Props) {
-  // Play sound once on mount only
-  useEffect(() => {
-    if (soundEnabled) playAlertSound();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
+export function AlertOverlay({ sessionId, message, onDismiss, onFocus }: Props) {
   return (
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
       <div style={{ background: '#1a1a2e', border: '1px solid #f4a261', borderRadius: 8, padding: '24px 32px', maxWidth: 400, textAlign: 'center', fontFamily: 'monospace' }}>

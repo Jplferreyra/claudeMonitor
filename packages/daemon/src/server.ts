@@ -26,7 +26,9 @@ export function createApp(store: SessionStore) {
 
   // node-notifier fires on the daemon side; alertType is forwarded to browser
   const alertEngine = new AlertEngine((sessionId, message, alertType) => {
-    notifier.notify({ title: 'claudeMonitor', message }); // config already checked by AlertEngine.fire()
+    if (alertEngine.currentConfig.osNotification) {
+      notifier.notify({ title: 'claudeMonitor', message });
+    }
     broadcast({ type: 'alert', sessionId, alertType, message });
   });
 

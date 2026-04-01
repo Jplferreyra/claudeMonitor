@@ -59,9 +59,9 @@ describe('AlertEngine', () => {
     expect(notifySpy).toHaveBeenCalledOnce();
   });
 
-  it('does not call notifier when osNotification is OFF', () => {
+  it('always calls notify callback regardless of osNotification (caller decides OS notification)', () => {
     engine.updateConfig({ ...DEFAULT_ALERT_CONFIG, osNotification: false });
     engine.onEvent(makeEvent({ type: 'stop', stopReason: 'end_turn', sessionId: 's2' }));
-    expect(notifySpy).not.toHaveBeenCalled();
+    expect(notifySpy).toHaveBeenCalledOnce();
   });
 });

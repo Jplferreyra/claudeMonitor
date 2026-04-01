@@ -46,8 +46,10 @@ export class AlertEngine {
   }
 
   private fire(sessionId: string, message: string, alertType?: LogEvent['alertType']): void {
-    if (this.config.osNotification) {
-      this.notify(sessionId, message, alertType);
-    }
+    this.notify(sessionId, message, alertType);
+  }
+
+  get currentConfig(): AlertConfig {
+    return this.config;
   }
 }
