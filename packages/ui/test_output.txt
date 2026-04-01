@@ -1,0 +1,35 @@
+
+> @claudemonitor/ui@0.1.0 test
+> vitest run src/tests/EventLog.test.tsx
+
+
+ RUN  v1.6.1 /home/futit/workspaces/claudeMonitor/packages/ui
+
+ ❯ src/tests/EventLog.test.tsx  (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/tests/EventLog.test.tsx [ src/tests/EventLog.test.tsx ]
+Error: Failed to resolve import "../components/EventLog.js" from "src/tests/EventLog.test.tsx". Does the file exist?
+ ❯ TransformPluginContext._formatError ../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49258:41
+ ❯ TransformPluginContext.error ../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49253:16
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64307:23
+ ❯ async file:/home/futit/workspaces/claudeMonitor/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64439:39
+ ❯ TransformPluginContext.transform ../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:64366:7
+ ❯ PluginContainer.transform ../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:49099:18
+ ❯ loadAndTransform ../../node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51978:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  21:44:40
+   Duration  1.69s (transform 68ms, setup 292ms, collect 0ms, tests 0ms, environment 754ms, prepare 146ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /home/futit/workspaces/claudeMonitor/packages/ui
+npm error workspace @claudemonitor/ui@0.1.0
+npm error location /home/futit/workspaces/claudeMonitor/packages/ui
+npm error command failed
+npm error command sh -c vitest run src/tests/EventLog.test.tsx
